@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: eddbb5c2d510bbb4ba7ec884108b01b7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - defaultSprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  - crossHoverSprite: {fileID: -516446382, guid: 2425d420a3b54144bb56d1ebddf999ce, type: 3}
+  - circleHoverSprite: {fileID: -3439647861392893800, guid: 2425d420a3b54144bb56d1ebddf999ce, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
