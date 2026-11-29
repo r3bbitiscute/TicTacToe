@@ -1,0 +1,54 @@
+GameBoot.unity	Title	210026591	Resolutions	key=162346653925376 en=1 lse=210026593
+GameBoot.unity	ExitText	638703731	Save & Exit	key=1670182551552 en=1 lse=638703733
+GameBoot.unity	ExitText	840687159	Save & Exit	key=1670182551552 en=1 lse=840687161
+GameBoot.unity	Text (TMP)	859142515	Display	key=12836880384 en=1 lse=859142517
+GameBoot.unity	Label	962592109		NO-LSE
+GameBoot.unity	Label	1053850118	"\u5168\u5C4F"	key=2996757020672 en=1 lse=1053850120
+GameBoot.unity	Title	1280272333	Master Volume	key=1023169216512 en=1 lse=1280272335
+GameBoot.unity	Text (TMP)	1473409499	Control & Accessibility	key=355184361472 en=1 lse=1473409501
+GameBoot.unity	Text (TMP)	1735261614	Audio	key=300721324032 en=1 lse=1735261616
+GameBoot.unity	StatusText	1741979353		NO-LSE
+GameBoot.unity	Title	1776879847	Display Mode	key=2654564728832 en=1 lse=1776879849
+GameBoot.unity	Item Label	1997209968	Option A	NO-LSE
+GameBoot.unity	Title	2036477633	Background Music	key=1023169216512 en=1 lse=2036477635
+GameBoot.unity	Title	2110014421	Nothing 4 Now	NO-LSE
+GameBoot.unity	ExitText	2113567623	Save & Exit	key=1670182551552 en=1 lse=2113567625
+GameBoot.unity	Item Label	2122308968	Option A	NO-LSE
+GameBoot.unity	Title	2128988618	Sound Effect	key=1432109662208 en=1 lse=2128988620
+GameScene.unity	RoomCode	41149508	"123456\u200B"	NO-LSE
+GameScene.unity	Text (TMP)	48598750	Resume	key=22770387992576 en=1 lse=48598752
+GameScene.unity	Text (TMP)	96500822	Rematch? 0/2	key=30335012388864 en=0 lse=96500824
+GameScene.unity	PlayerIndication	199582792	Player 2	NO-LSE
+GameScene.unity	PlayerIndicator	291029758	(You)	key=29963367694336 en=1 lse=291029760
+GameScene.unity	Text (TMP)	796671579	Ready	key=23904724926464 en=1 lse=796671581
+GameScene.unity	PlayerIndicator	796963632	(Opponent)	key=30078761385984 en=1 lse=796963634
+GameScene.unity	Text	830658646	"\u200B"	NO-LSE
+GameScene.unity	TurnIndicator	907772460	Your Turn	key=30604861325312 en=0 lse=907772462
+GameScene.unity	RoomStatus	937772053	'Waiting For Player '	NO-LSE
+GameScene.unity	Score	1000303860	'Score: 0 '	key=30877193289728 en=0 lse=1000303862
+GameScene.unity	'RoomCode:'	1061820547	'Room Code:  '	key=27790340734976 en=1 lse=1061820549
+GameScene.unity	Text (TMP)	1072323729	Waiting For Player...	key=29600208076800 en=1 lse=1072323731
+GameScene.unity	Placeholder	1087333918	Enter Name	key=29437632659456 en=1 lse=1087333920
+GameScene.unity	Text (TMP)	1226975527	'Settings	key=17312289865728 en=1 lse=1226975529
+GameScene.unity	Text (TMP)	1233562308	Quit	key=23364255301632 en=1 lse=1233562310
+GameScene.unity	Score	1256048772	'Score: 0 '	key=30877193289728 en=0 lse=1256048774
+GameScene.unity	Text	1358265939	"\u200B"	NO-LSE
+GameScene.unity	PlayerIndication	1489384440	Player 1	NO-LSE
+GameScene.unity	TurnIndicator	1608171358	Thinking...	key=30702865432576 en=0 lse=1608171360
+GameScene.unity	ReadyPlayerCount	1766810375	New Text	NO-LSE
+GameScene.unity	PlayerName	1776201084	Player 1	NO-LSE
+GameScene.unity	MainMenuText	1929714466	Pause Menu	key=22674367791104 en=1 lse=1929714468
+GameScene.unity	PlayerName	2004751589	Player 2	NO-LSE
+GameScene.unity	Placeholder	2046005096	Enter Name	NO-LSE
+MainMenu.unity	Text (TMP)	247886811	Settings	key=17312289865728 en=1 lse=247886813
+MainMenu.unity	Text	478567884	"\u200B"	NO-LSE
+MainMenu.unity	Text (TMP)	690851339	Join Room	key=231144778055680 en=1 lse=690851341
+MainMenu.unity	Text (TMP)	1020076399	Return	key=231212537036800 en=1 lse=1020076401
+MainMenu.unity	ErrorText	1286054641	Opponent Left The Match	NO-LSE
+MainMenu.unity	Text (TMP)	1395082138	Credit	key=17366081814528 en=1 lse=1395082140
+MainMenu.unity	Text (TMP)	1557436660	Play against Computer	key=230860165169152 en=1 lse=1557436662
+MainMenu.unity	Text (TMP)	1571876300	Create Room	key=231075890806784 en=1 lse=1571876302
+MainMenu.unity	GameName-Outline	1638602539	Pixel	NO-LSE
+MainMenu.unity	GameName-Inner	1650951910	Pixel	NO-LSE
+MainMenu.unity	Text (TMP)	1879537030	Play	key=302394851328 en=1 lse=1879537032
+MainMenu.unity	Placeholder	1934896365	Room Code	key=231480150409216 en=1 lse=1934896367

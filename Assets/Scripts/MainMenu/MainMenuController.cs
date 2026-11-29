@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 /// <summary>
@@ -13,6 +14,7 @@ public class MainMenuController : MonoBehaviour
 
     private const string ButtonPressAnimation = "ButtonAnimation";
     private const string SubmitButtonAnimation = "SubmitButtonAnimation";
+    private const string MainMenuTable = "MainMenu";
 
     // MARK: Main Menu Buttons
 
@@ -20,6 +22,14 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button playButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button creditButton;
+
+    // MARK: Loading Messages
+
+    // The table/key pairs are filled in here so the component works in a scene that was saved
+    // before these fields existed; the Inspector still shows (and can override) the values.
+    [Header("Loading Messages")]
+    [SerializeField] private LocalizedString creatingRoomString = new LocalizedString(MainMenuTable, "mainMenu.creating_room");
+    [SerializeField] private LocalizedString joiningRoomString = new LocalizedString(MainMenuTable, "mainMenu.joining_room");
 
     // MARK: Create Room
 
@@ -93,7 +103,7 @@ public class MainMenuController : MonoBehaviour
         PlayButtonAnimation(createRoomButtonAnimator);
 
         createRoomButton.interactable = false;
-        LoadingScreen.Instance.Show("Creating Room...", HandleSessionRequestTimedOut);
+        LoadingScreen.Instance.Show(creatingRoomString.GetLocalizedString(), HandleSessionRequestTimedOut);
 
         try
         {
@@ -131,7 +141,7 @@ public class MainMenuController : MonoBehaviour
         PlayButtonAnimation(joinRoomSubmitButtonAnimator, playSoundEffect: false, SubmitButtonAnimation);
 
         joinRoomSubmitButton.interactable = false;
-        LoadingScreen.Instance.Show("Joining Room...", HandleSessionRequestTimedOut);
+        LoadingScreen.Instance.Show(joiningRoomString.GetLocalizedString(), HandleSessionRequestTimedOut);
 
         try
         {

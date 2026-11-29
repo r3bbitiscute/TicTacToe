@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Game Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Game
+  m_TableCollectionNameGuidString: ff9a800cca979194180fae7abdea0965
+  m_Entries:
+  - m_Id: 22674367791104
+    m_Key: game.pause_menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22770387992576
+    m_Key: game.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23364255301632
+    m_Key: game.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23904724926464
+    m_Key: game.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27631879929856
+    m_Key: game.waiting_for_player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27790340734976
+    m_Key: game.room_code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29437632659456
+    m_Key: game.enter_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29600208076800
+    m_Key: game.waiting_for_player...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29963367694336
+    m_Key: game.you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30078761385984
+    m_Key: game.opponent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30335012388864
+    m_Key: game.rematch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30604861325312
+    m_Key: game.your_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30702865432576
+    m_Key: game.thinking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30877193289728
+    m_Key: game.score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000001
+    m_Key: game.waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000002
+    m_Key: game.you_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000003
+    m_Key: game.you_lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000004
+    m_Key: game.round_over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000005
+    m_Key: game.draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000006
+    m_Key: game.all_players_joined
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000007
+    m_Key: game.lobby_waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000008
+    m_Key: game.player_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000009
+    m_Key: game.name_you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000010
+    m_Key: game.name_p1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000011
+    m_Key: game.name_p2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000012
+    m_Key: game.default_player_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000013
+    m_Key: game.default_player_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000014
+    m_Key: game.host_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000015
+    m_Key: game.opponent_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000016
+    m_Key: game.connection_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000017
+    m_Key: game.you_left
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5003637285940625408
+  references:
+    version: 2
+    RefIds:
+    - rid: 5003637285940625408
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1795926233936

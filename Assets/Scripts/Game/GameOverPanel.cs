@@ -1,6 +1,8 @@
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 /// <summary>
@@ -15,12 +17,18 @@ public class GameOverPanel : NetworkBehaviour
 
     private const int RequiredPlayerCount = 2;
     private const string ReadyAnimationParameter = "ReadyBool";
+    private const string GameTable = "Game";
 
     // MARK: References
 
     [SerializeField] private Button rematchButton;
     [SerializeField] private TextMeshProUGUI rematchButtonText;
     [SerializeField] private Button settingsButton;
+
+    // The table/key pair is filled in here so the component works in a scene that was saved
+    // before this field existed; the Inspector still shows (and can override) the value.
+    [Header("Localized Strings")]
+    [SerializeField] private LocalizedString rematchString = new LocalizedString(GameTable, "game.rematch");
 
     // MARK: Network State
 
@@ -167,7 +175,21 @@ public class GameOverPanel : NetworkBehaviour
     private void RefreshRematchCounter()
     {
         int readyCount = (player1RematchReady.Value ? 1 : 0) + (player2RematchReady.Value ? 1 : 0);
-        rematchButtonText.text = $"Rematch? {readyCount}/{RequiredPlayerCount}";
+        rematchButtonText.text = rematchString.GetLocalizedString(readyCount, RequiredPlayerCount);
         rematchButtonAnimator.SetBool(ReadyAnimationParameter, IsLocalPlayerReady);
+    }
+
+    // MARK: Localization
+
+    private void OnEnable() => LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
+    private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
+
+    /// <summary>Redraws the rematch counter in the new language while the panel is open.</summary>
+    private void HandleSelectedLocaleChanged(Locale locale)
+    {
+        if (rematchButtonText != null)
+        {
+            RefreshRematchCounter();
+        }
     }
 }

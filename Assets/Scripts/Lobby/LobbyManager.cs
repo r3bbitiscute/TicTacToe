@@ -2,6 +2,8 @@ using TMPro;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -34,7 +36,8 @@ public class LobbyManager : NetworkBehaviour
     [Header("Lobby References")]
     [SerializeField] private Button settingsButton;
     [SerializeField] private TextMeshProUGUI roomStatusText;
-    [SerializeField] private TextMeshProUGUI roomInfoText;
+    [SerializeField] private TextMeshProUGUI roomCodeText;
+    [SerializeField] private TextMeshProUGUI playerReadyCountText;
     [SerializeField] private TMP_InputField roomCodeInputField;
 
     [FormerlySerializedAs("waitingForPlayerGameObject")]
@@ -100,11 +103,29 @@ public class LobbyManager : NetworkBehaviour
     [FormerlySerializedAs("opponentPlayerTypeImage")]
     [SerializeField] private Image opponentMarkImage;
 
+    // MARK: Localized Strings
+
+    // The table/key pairs are filled in here so the component works in a scene that was saved
+    // before these fields existed; the Inspector still shows (and can override) the values.
+    private const string GameTable = "Game";
+
+    [Header("Localized Strings")]
+    [SerializeField] private LocalizedString joinedStatusString = new LocalizedString(GameTable, "game.all_players_joined");
+    [SerializeField] private LocalizedString waitingStatusString = new LocalizedString(GameTable, "game.lobby_waiting");
+    [SerializeField] private LocalizedString readyCountString = new LocalizedString(GameTable, "game.player_ready");
+    [SerializeField] private LocalizedString youLabelString = new LocalizedString(GameTable, "game.name_you");
+    [SerializeField] private LocalizedString player1LabelString = new LocalizedString(GameTable, "game.name_p1");
+    [SerializeField] private LocalizedString player2LabelString = new LocalizedString(GameTable, "game.name_p2");
+    [SerializeField] private LocalizedString defaultPlayer1NameString = new LocalizedString(GameTable, "game.default_player_1");
+    [SerializeField] private LocalizedString defaultPlayer2NameString = new LocalizedString(GameTable, "game.default_player_2");
+
     // MARK: Network State
 
     private readonly NetworkVariable<bool> areBothPlayersJoined = new NetworkVariable<bool>(false);
-    private readonly NetworkVariable<FixedString64Bytes> player1Name = new NetworkVariable<FixedString64Bytes>("Player 1");
-    private readonly NetworkVariable<FixedString64Bytes> player2Name = new NetworkVariable<FixedString64Bytes>("Player 2");
+    // Names hold only what a player typed. Empty means "no name yet", and every peer renders its own
+    // localized default for it — a localized default must never be sent, or the other client sees it.
+    private readonly NetworkVariable<FixedString64Bytes> player1Name = new NetworkVariable<FixedString64Bytes>(string.Empty);
+    private readonly NetworkVariable<FixedString64Bytes> player2Name = new NetworkVariable<FixedString64Bytes>(string.Empty);
     private readonly NetworkVariable<bool> player1Ready = new NetworkVariable<bool>(false);
     private readonly NetworkVariable<bool> player2Ready = new NetworkVariable<bool>(false);
 
@@ -213,6 +234,23 @@ public class LobbyManager : NetworkBehaviour
         player2Ready.OnValueChanged -= HandleReadyChanged;
     }
 
+    // MARK: Localization
+
+    private void OnEnable() => LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
+    private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
+
+    /// <summary>Redraws the lobby labels in the new language; the synced state itself is unchanged.</summary>
+    private void HandleSelectedLocaleChanged(Locale locale)
+    {
+        if (gameManager == null)
+        {
+            return;
+        }
+
+        ApplyJoinedState(areBothPlayersJoined.Value);
+        RefreshPlayerInfoPanel();
+    }
+
     // MARK: Connection Handling
 
     private void HandleClientConnected(ulong clientId) => RefreshJoinedState();
@@ -228,7 +266,7 @@ public class LobbyManager : NetworkBehaviour
         if (clientId != NetworkManager.ServerClientId)
         {
             ClearReadyState(isPlayerOne: false);
-            player2Name.Value = "Player 2";
+            player2Name.Value = string.Empty;
         }
 
         RefreshJoinedState(excludingClientId: clientId);
@@ -273,11 +311,11 @@ public class LobbyManager : NetworkBehaviour
         }
 
         TMP_InputField localNameInput = GameManager.Instance.IsLocalPlayerOne ? player1NameInputField : player2NameInputField;
-        string localName = GetSanitizedPlayerName(localNameInput.text, GameManager.Instance.IsLocalPlayerOne);
+        string localName = GetEnteredPlayerName(localNameInput.text);
 
         // Ask for the move right away; the synced ready flag confirms it a moment later.
         readyButtonAnimator.SetBool(ReadyAnimationParameter, true);
-        SavePlayerName(localName);
+        RememberPlayerName(localName);
 
         Mark chosenMark = GameManager.Instance.IsLocalPlayerOne ? player1PreviewMark : player2PreviewMark;
         RequestReadyRpc(localName, chosenMark);
@@ -294,8 +332,12 @@ public class LobbyManager : NetworkBehaviour
     /// <summary>Switches between "waiting for the guest" and "both players are here".</summary>
     private void ApplyJoinedState(bool bothPlayersJoined)
     {
-        roomStatusText.text = bothPlayersJoined ? "All Players Joined" : "Waiting for player";
-        roomInfoText.alignment = bothPlayersJoined ? TextAlignmentOptions.Bottom : TextAlignmentOptions.BottomLeft;
+        roomStatusText.text = bothPlayersJoined
+            ? joinedStatusString.GetLocalizedString()
+            : waitingStatusString.GetLocalizedString();
+
+        roomCodeText.gameObject.SetActive(bothPlayersJoined ? false : true);
+        playerReadyCountText.gameObject.SetActive(bothPlayersJoined ? true : false);
         roomCodeInputField.text = bothPlayersJoined ? string.Empty : RelayRoomManager.Instance.GetJoinCode();
         waitingForPlayerPanel.SetActive(!bothPlayersJoined);
 
@@ -313,7 +355,7 @@ public class LobbyManager : NetworkBehaviour
 
         if (areBothPlayersJoined.Value)
         {
-            roomInfoText.text = $"Player {readyCount}/{RequiredPlayerCount} Ready";
+            playerReadyCountText.text = readyCountString.GetLocalizedString(readyCount, RequiredPlayerCount);
         }
 
         player1ReadyBackground.sprite = isPlayer1Ready ? readyBackgroundSprite : defaultBackgroundSprite;
@@ -359,11 +401,16 @@ public class LobbyManager : NetworkBehaviour
         localLeftButton.interactable = !localPlayerIsReady;
         localRightButton.interactable = !localPlayerIsReady;
 
-        string player1DisplayName = player1Name.Value.ToString();
-        string player2DisplayName = player2Name.Value.ToString();
+        string player1DisplayName = ResolveDisplayName(player1Name.Value.ToString(), isPlayerOne: true);
+        string player2DisplayName = ResolveDisplayName(player2Name.Value.ToString(), isPlayerOne: false);
 
-        player1NameLabel.text = localIsPlayerOne ? $"{player1DisplayName} (You)" : $"{player1DisplayName} (P1)";
-        player2NameLabel.text = localIsPlayerOne ? $"{player2DisplayName} (P2)" : $"{player2DisplayName} (You)";
+        player1NameLabel.text = localIsPlayerOne
+            ? youLabelString.GetLocalizedString(player1DisplayName)
+            : player1LabelString.GetLocalizedString(player1DisplayName);
+
+        player2NameLabel.text = localIsPlayerOne
+            ? player2LabelString.GetLocalizedString(player2DisplayName)
+            : youLabelString.GetLocalizedString(player2DisplayName);
 
         if (isPlayer1Ready())
         {
@@ -386,8 +433,13 @@ public class LobbyManager : NetworkBehaviour
     {
         bool localIsPlayerOne = GameManager.Instance.IsLocalPlayerOne;
 
-        localPlayerNameText.text = localIsPlayerOne ? player1Name.Value.ToString() : player2Name.Value.ToString();
-        opponentNameText.text = localIsPlayerOne ? player2Name.Value.ToString() : player1Name.Value.ToString();
+        localPlayerNameText.text = ResolveDisplayName(
+            localIsPlayerOne ? player1Name.Value.ToString() : player2Name.Value.ToString(),
+            isPlayerOne: localIsPlayerOne);
+
+        opponentNameText.text = ResolveDisplayName(
+            localIsPlayerOne ? player2Name.Value.ToString() : player1Name.Value.ToString(),
+            isPlayerOne: !localIsPlayerOne);
 
         ShowMarkSprite(localPlayerMarkImage, GameManager.Instance.GetMark(localIsPlayerOne));
         ShowMarkSprite(opponentMarkImage, GameManager.Instance.GetMark(!localIsPlayerOne));
@@ -481,18 +533,32 @@ public class LobbyManager : NetworkBehaviour
 
     // MARK: Player Name
 
-    private static string GetSanitizedPlayerName(string rawName, bool isPlayerOne)
+    /// <summary>
+    /// The name the player actually typed, trimmed and clamped. An empty result is a real state,
+    /// "no name entered": the default is applied when drawing, never stored or synced.
+    /// </summary>
+    private static string GetEnteredPlayerName(string rawName)
     {
         string trimmedName = rawName.Trim();
-
-        if (string.IsNullOrEmpty(trimmedName))
-        {
-            trimmedName = isPlayerOne ? "Player 1" : "Player 2";
-        }
 
         return trimmedName.Length > MaxPlayerNameLength
             ? trimmedName[..MaxPlayerNameLength]
             : trimmedName;
+    }
+
+    private string GetDefaultPlayerName(bool isPlayerOne) => isPlayerOne
+        ? defaultPlayer1NameString.GetLocalizedString()
+        : defaultPlayer2NameString.GetLocalizedString();
+
+    /// <summary>
+    /// Turns a synced name into something to draw. The wire carries only what a player typed, so an
+    /// empty value means "this player kept the default" and is localized here, on the machine doing
+    /// the drawing.
+    /// </summary>
+    private string ResolveDisplayName(string syncedName, bool isPlayerOne)
+    {
+        bool hasNoTypedName = string.IsNullOrEmpty(syncedName);
+        return hasNoTypedName ? GetDefaultPlayerName(isPlayerOne) : syncedName;
     }
 
     private void LoadSavedPlayerName()
@@ -509,9 +575,36 @@ public class LobbyManager : NetworkBehaviour
         player2NameInputField.text = savedName;
     }
 
+    /// <summary>
+    /// Remembers a typed name, and forgets it when the box was left empty. The default is generated
+    /// per locale ("Player 1" / "玩家 1"), so storing it would pin one translation as player input.
+    /// Clearing the box also drops the previous entry, so a deleted name does not come back later.
+    /// </summary>
+    private static void RememberPlayerName(string enteredName)
+    {
+        if (enteredName.Length == 0)
+        {
+            ClearSavedPlayerName();
+            return;
+        }
+
+        SavePlayerName(enteredName);
+    }
+
     private static void SavePlayerName(string playerName)
     {
         PlayerPrefs.SetString(PlayerNamePreferenceKey, playerName);
+        PlayerPrefs.Save();
+    }
+
+    private static void ClearSavedPlayerName()
+    {
+        if (!PlayerPrefs.HasKey(PlayerNamePreferenceKey))
+        {
+            return;
+        }
+
+        PlayerPrefs.DeleteKey(PlayerNamePreferenceKey);
         PlayerPrefs.Save();
     }
 

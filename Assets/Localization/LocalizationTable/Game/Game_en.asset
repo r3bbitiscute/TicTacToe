@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Game_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: ff9a800cca979194180fae7abdea0965, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 22674367791104
+    m_Localized: Pause Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22770387992576
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23364255301632
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23904724926464
+    m_Localized: Ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27631879929856
+    m_Localized: Waiting For Player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27790340734976
+    m_Localized: 'Room Code:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29437632659456
+    m_Localized: Enter Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29600208076800
+    m_Localized: Waiting For Player...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29963367694336
+    m_Localized: (You)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30078761385984
+    m_Localized: (Opponent)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30335012388864
+    m_Localized: 'Rematch? {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30604861325312
+    m_Localized: Your Turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30702865432576
+    m_Localized: Thinking...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30877193289728
+    m_Localized: 'Score: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000001
+    m_Localized: Waiting...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000002
+    m_Localized: You Win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000003
+    m_Localized: You Lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000004
+    m_Localized: Round Over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000005
+    m_Localized: Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000006
+    m_Localized: All Players Joined
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000007
+    m_Localized: Waiting for player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000008
+    m_Localized: 'Player {0}/{1} Ready'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000009
+    m_Localized: '{0} (You)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000010
+    m_Localized: '{0} (P1)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000011
+    m_Localized: '{0} (P2)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000012
+    m_Localized: Player 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000013
+    m_Localized: Player 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000014
+    m_Localized: Host Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000015
+    m_Localized: Opponent left the match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000016
+    m_Localized: Connection Lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320000000000017
+    m_Localized: You left the match
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

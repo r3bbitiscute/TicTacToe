@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 /// <summary>
 /// Applies the saved display mode and resolution at startup, and handles the
@@ -13,6 +15,7 @@ public class DisplayManager : MonoBehaviour
     private const string DisplayModeKey = "display";
     private const string ResolutionWidthKey = "resolutionWidth";
     private const string ResolutionHeightKey = "resolutionHeight";
+    private const string SettingsTable = "Settings";
 
     // MARK: Display Mode
 
@@ -29,6 +32,14 @@ public class DisplayManager : MonoBehaviour
     [Header("Dropdowns")]
     [SerializeField] private TMP_Dropdown resolutionDropdown;
     [SerializeField] private TMP_Dropdown displayDropdown;
+
+    // The table/key pairs are filled in here so the component works in a scene that was saved
+    // before these fields existed; the Inspector still shows (and can override) the values.
+    // The enum order above must stay in step with this list.
+    [Header("Localized Strings")]
+    [SerializeField] private LocalizedString fullScreenString = new LocalizedString(SettingsTable, "settings.fullscreen");
+    [SerializeField] private LocalizedString borderlessString = new LocalizedString(SettingsTable, "settings.borderless");
+    [SerializeField] private LocalizedString windowedString = new LocalizedString(SettingsTable, "settings.windowed");
 
     // MARK: State
 
@@ -53,6 +64,7 @@ public class DisplayManager : MonoBehaviour
 
     private void Start()
     {
+        BuildDisplayDropdown();
         BuildResolutionDropdown();
 
         if (HasSavedDisplaySettings())
@@ -103,6 +115,39 @@ public class DisplayManager : MonoBehaviour
     }
 
     // MARK: Dropdown Setup
+
+    /// <summary>
+    /// Rebuilds the display-mode options from the string table. The labels are set here instead of
+    /// being stored on the dropdown, because a dropdown's m_Options is plain text that no
+    /// LocalizeStringEvent can reach.
+    /// </summary>
+    private void BuildDisplayDropdown()
+    {
+        displayDropdown.ClearOptions();
+        displayDropdown.AddOptions(new List<string>
+        {
+            fullScreenString.GetLocalizedString(),
+            borderlessString.GetLocalizedString(),
+            windowedString.GetLocalizedString(),
+        });
+
+        displayDropdown.SetValueWithoutNotify(PlayerPrefs.GetInt(DisplayModeKey, (int)DisplayMode.FullScreen));
+        displayDropdown.RefreshShownValue();
+    }
+
+    private void OnEnable() => LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
+    private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
+
+    /// <summary>Rebuilds the labels in the new language and keeps the selected entry.</summary>
+    private void HandleSelectedLocaleChanged(Locale locale)
+    {
+        if (displayDropdown == null)
+        {
+            return;
+        }
+
+        BuildDisplayDropdown();
+    }
 
     /// <summary>Fills the resolution dropdown with every resolution reported by the display.</summary>
     private void BuildResolutionDropdown()

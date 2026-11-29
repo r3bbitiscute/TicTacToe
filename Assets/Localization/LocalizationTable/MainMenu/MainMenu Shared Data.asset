@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: MainMenu Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: MainMenu
+  m_TableCollectionNameGuidString: e0523834f3ee4254693be4855bb35840
+  m_Entries:
+  - m_Id: 302394851328
+    m_Key: mainMenu.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17312289865728
+    m_Key: "mainMenu.settings\t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17366081814528
+    m_Key: mainMenu.credit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 230860165169152
+    m_Key: mainMenu.play_against_computer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 231075890806784
+    m_Key: mainMenu.create_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 231144778055680
+    m_Key: mainMenu.join_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 231212537036800
+    m_Key: mainMenu.return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 231480150409216
+    m_Key: mainMenu.room_code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 240000000000001
+    m_Key: mainMenu.creating_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 240000000000002
+    m_Key: mainMenu.joining_room
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5003637262248837500
+  references:
+    version: 2
+    RefIds:
+    - rid: 5003637262248837500
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1795870842588
