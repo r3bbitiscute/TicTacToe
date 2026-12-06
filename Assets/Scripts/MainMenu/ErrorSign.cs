@@ -19,18 +19,38 @@ public class ErrorSign : MonoBehaviour
     // MARK: References
 
     [Header("Error")]
-    [SerializeField] private TextMeshProUGUI errorText;
-    [SerializeField] private GameObject errorSign;
-    [SerializeField] private Vector2 errorSignStartPosition;
-    [SerializeField] private Vector2 errorSignTargetPosition;
+    [SerializeField]
+    private TextMeshProUGUI errorText;
+
+    [SerializeField]
+    private GameObject errorSign;
+
+    [SerializeField]
+    private Vector2 errorSignStartPosition;
+
+    [SerializeField]
+    private Vector2 errorSignTargetPosition;
 
     // The table/key pairs are filled in here so the component works in a scene that was saved
     // before these fields existed; the Inspector still shows (and can override) the values.
     [Header("Localized Strings")]
-    [SerializeField] private LocalizedString hostLeftString = new LocalizedString(GameTable, "game.host_left");
-    [SerializeField] private LocalizedString opponentLeftString = new LocalizedString(GameTable, "game.opponent_left");
-    [SerializeField] private LocalizedString connectionLostString = new LocalizedString(GameTable, "game.connection_lost");
-    [SerializeField] private LocalizedString youLeftString = new LocalizedString(GameTable, "game.you_left");
+    [SerializeField]
+    private LocalizedString hostLeftString = new LocalizedString(GameTable, "game.host_left");
+
+    [SerializeField]
+    private LocalizedString opponentLeftString = new LocalizedString(
+        GameTable,
+        "game.opponent_left"
+    );
+
+    [SerializeField]
+    private LocalizedString connectionLostString = new LocalizedString(
+        GameTable,
+        "game.connection_lost"
+    );
+
+    [SerializeField]
+    private LocalizedString youLeftString = new LocalizedString(GameTable, "game.you_left");
 
     // MARK: State
 
@@ -54,7 +74,7 @@ public class ErrorSign : MonoBehaviour
             yield break;
         }
 
-        errorText.text = GetMessage(reason);
+        LocalizedText.Set(errorText, GetMessageSource(reason));
         yield return SlideTo(errorSignTargetPosition, SlideSeconds);
         yield return new WaitForSecondsRealtime(HoldSeconds);
         yield return SlideTo(errorSignStartPosition, SlideSeconds);
@@ -62,9 +82,8 @@ public class ErrorSign : MonoBehaviour
 
     // MARK: Presentation
 
-    private string GetMessage(SessionEndReason reason)
-    {
-        LocalizedString message = reason switch
+    private LocalizedString GetMessageSource(SessionEndReason reason) =>
+        reason switch
         {
             SessionEndReason.HostLeft => hostLeftString,
             SessionEndReason.OpponentLeft => opponentLeftString,
@@ -72,9 +91,6 @@ public class ErrorSign : MonoBehaviour
             SessionEndReason.YouLeft => youLeftString,
             _ => null,
         };
-
-        return message != null ? message.GetLocalizedString() : string.Empty;
-    }
 
     /// <summary>Animates the sign to <paramref name="target"/> using unscaled time, so it also plays while paused.</summary>
     private IEnumerator SlideTo(Vector2 target, float duration)
@@ -85,7 +101,11 @@ public class ErrorSign : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.unscaledDeltaTime;
-            errorSignRectTransform.anchoredPosition = Vector2.Lerp(start, target, elapsed / duration);
+            errorSignRectTransform.anchoredPosition = Vector2.Lerp(
+                start,
+                target,
+                elapsed / duration
+            );
             yield return null;
         }
 

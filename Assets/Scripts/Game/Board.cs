@@ -65,20 +65,23 @@ public sealed class Board
 
     // MARK: Cells
 
-    public bool IsInside(int x, int y) => x >= 0 && x < Size && y >= 0 && y < Size;
+    /// <summary>True when the column and the row are on the board.</summary>
+    public bool IsInside(int column, int row) =>
+        column >= 0 && column < Size && row >= 0 && row < Size;
 
     /// <summary>True when the cell is on the board and still empty.</summary>
-    public bool IsEmpty(int x, int y) => IsInside(x, y) && cells[x, y] == Mark.None;
+    public bool IsEmpty(int column, int row) =>
+        IsInside(column, row) && cells[column, row] == Mark.None;
 
-    public void Place(int x, int y, Mark mark) => cells[x, y] = mark;
+    public void Place(int column, int row, Mark mark) => cells[column, row] = mark;
 
     public void Clear()
     {
-        for (int x = 0; x < Size; x++)
+        for (int column = 0; column < Size; column++)
         {
-            for (int y = 0; y < Size; y++)
+            for (int row = 0; row < Size; row++)
             {
-                cells[x, y] = Mark.None;
+                cells[column, row] = Mark.None;
             }
         }
     }
@@ -128,12 +131,45 @@ public sealed class Board
 
         for (int i = 0; i < Size; i++)
         {
-            lines.Add(new WinningLine(lines.Count, new Vector2Int(0, i), new Vector2Int(1, i), new Vector2Int(2, i), LineOrientation.Horizontal));
-            lines.Add(new WinningLine(lines.Count, new Vector2Int(i, 0), new Vector2Int(i, 1), new Vector2Int(i, 2), LineOrientation.Vertical));
+            // Rows run along the columns, columns along the rows.
+            lines.Add(
+                new WinningLine(
+                    lines.Count,
+                    new Vector2Int(0, i),
+                    new Vector2Int(1, i),
+                    new Vector2Int(2, i),
+                    LineOrientation.Horizontal
+                )
+            );
+            lines.Add(
+                new WinningLine(
+                    lines.Count,
+                    new Vector2Int(i, 0),
+                    new Vector2Int(i, 1),
+                    new Vector2Int(i, 2),
+                    LineOrientation.Vertical
+                )
+            );
         }
 
-        lines.Add(new WinningLine(lines.Count, new Vector2Int(0, 0), new Vector2Int(1, 1), new Vector2Int(2, 2), LineOrientation.DiagonalRising));
-        lines.Add(new WinningLine(lines.Count, new Vector2Int(0, 2), new Vector2Int(1, 1), new Vector2Int(2, 0), LineOrientation.DiagonalFalling));
+        lines.Add(
+            new WinningLine(
+                lines.Count,
+                new Vector2Int(0, 0),
+                new Vector2Int(1, 1),
+                new Vector2Int(2, 2),
+                LineOrientation.DiagonalRising
+            )
+        );
+        lines.Add(
+            new WinningLine(
+                lines.Count,
+                new Vector2Int(0, 2),
+                new Vector2Int(1, 1),
+                new Vector2Int(2, 0),
+                LineOrientation.DiagonalFalling
+            )
+        );
 
         return lines.ToArray();
     }

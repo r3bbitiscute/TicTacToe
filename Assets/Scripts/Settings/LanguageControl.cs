@@ -162,7 +162,7 @@ public class LanguageControl : MonoBehaviour
 
     // MARK: Helper
     /// <summary>
-    /// Helper tool to help retrieve language's  native name
+    /// Returns the language name as that language writes it.
     /// </summary>
     private static string GetDisplayName(Locale locale)
     {

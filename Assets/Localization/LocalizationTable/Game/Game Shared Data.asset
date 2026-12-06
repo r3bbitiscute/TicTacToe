@@ -139,6 +139,10 @@ MonoBehaviour:
     m_Key: game.you_left
     m_Metadata:
       m_Items: []
+  - m_Id: 2167333294653440
+    m_Key: game.bot
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

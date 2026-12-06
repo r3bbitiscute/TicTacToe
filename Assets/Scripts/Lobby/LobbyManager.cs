@@ -34,57 +34,87 @@ public class LobbyManager : NetworkBehaviour
     // MARK: Lobby References
 
     [Header("Lobby References")]
-    [SerializeField] private Button settingsButton;
-    [SerializeField] private TextMeshProUGUI roomStatusText;
-    [SerializeField] private TextMeshProUGUI roomCodeText;
-    [SerializeField] private TextMeshProUGUI playerReadyCountText;
-    [SerializeField] private TMP_InputField roomCodeInputField;
+    [SerializeField]
+    private Button settingsButton;
+
+    [SerializeField]
+    private TextMeshProUGUI roomStatusText;
+
+    [SerializeField]
+    private TextMeshProUGUI roomCodeText;
+
+    [SerializeField]
+    private TextMeshProUGUI playerReadyCountText;
+
+    [SerializeField]
+    private TMP_InputField roomCodeInputField;
 
     [FormerlySerializedAs("waitingForPlayerGameObject")]
-    [SerializeField] private GameObject waitingForPlayerPanel;
+    [SerializeField]
+    private GameObject waitingForPlayerPanel;
 
     // MARK: Mark Selection References
 
     [Header("Mark Selection References")]
     [FormerlySerializedAs("playerTypeSprites")]
-    [SerializeField] private Sprite[] markSprites;
+    [SerializeField]
+    private Sprite[] markSprites;
 
     [FormerlySerializedAs("player1Indicator")]
-    [SerializeField] private TextMeshProUGUI player1NameLabel;
+    [SerializeField]
+    private TextMeshProUGUI player1NameLabel;
 
     [FormerlySerializedAs("player1Image")]
-    [SerializeField] private Image player1MarkImage;
+    [SerializeField]
+    private Image player1MarkImage;
 
-    [SerializeField] private Button player1LeftSelectionButton;
-    [SerializeField] private Button player1RightSelectionButton;
-    [SerializeField] private TMP_InputField player1NameInputField;
+    [SerializeField]
+    private Button player1LeftSelectionButton;
+
+    [SerializeField]
+    private Button player1RightSelectionButton;
+
+    [SerializeField]
+    private TMP_InputField player1NameInputField;
 
     [FormerlySerializedAs("player2Indicator")]
-    [SerializeField] private TextMeshProUGUI player2NameLabel;
+    [SerializeField]
+    private TextMeshProUGUI player2NameLabel;
 
     [FormerlySerializedAs("player2Image")]
-    [SerializeField] private Image player2MarkImage;
+    [SerializeField]
+    private Image player2MarkImage;
 
-    [SerializeField] private Button player2LeftSelectionButton;
-    [SerializeField] private Button player2RightSelectionButton;
-    [SerializeField] private TMP_InputField player2NameInputField;
+    [SerializeField]
+    private Button player2LeftSelectionButton;
+
+    [SerializeField]
+    private Button player2RightSelectionButton;
+
+    [SerializeField]
+    private TMP_InputField player2NameInputField;
 
     // MARK: Ready References
 
     [Header("Ready References")]
-    [SerializeField] private Button readyButton;
+    [SerializeField]
+    private Button readyButton;
 
     [FormerlySerializedAs("player1PlayerTypeBackground")]
-    [SerializeField] private Image player1ReadyBackground;
+    [SerializeField]
+    private Image player1ReadyBackground;
 
     [FormerlySerializedAs("player2PlayerTypeBackground")]
-    [SerializeField] private Image player2ReadyBackground;
+    [SerializeField]
+    private Image player2ReadyBackground;
 
     [FormerlySerializedAs("readyBackground")]
-    [SerializeField] private Sprite readyBackgroundSprite;
+    [SerializeField]
+    private Sprite readyBackgroundSprite;
 
     [FormerlySerializedAs("defaultBackground")]
-    [SerializeField] private Sprite defaultBackgroundSprite;
+    [SerializeField]
+    private Sprite defaultBackgroundSprite;
 
     // MARK: Player Info Panel References
 
@@ -92,16 +122,20 @@ public class LobbyManager : NetworkBehaviour
     // knows both players' names, so it fills the panel while the lobby is still on screen.
     [Header("Player Information Panel Reference")]
     [FormerlySerializedAs("playerName")]
-    [SerializeField] private TextMeshProUGUI localPlayerNameText;
+    [SerializeField]
+    private TextMeshProUGUI localPlayerNameText;
 
     [FormerlySerializedAs("opponentName")]
-    [SerializeField] private TextMeshProUGUI opponentNameText;
+    [SerializeField]
+    private TextMeshProUGUI opponentNameText;
 
     [FormerlySerializedAs("playerPlayerTypeImage")]
-    [SerializeField] private Image localPlayerMarkImage;
+    [SerializeField]
+    private Image localPlayerMarkImage;
 
     [FormerlySerializedAs("opponentPlayerTypeImage")]
-    [SerializeField] private Image opponentMarkImage;
+    [SerializeField]
+    private Image opponentMarkImage;
 
     // MARK: Localized Strings
 
@@ -110,24 +144,56 @@ public class LobbyManager : NetworkBehaviour
     private const string GameTable = "Game";
 
     [Header("Localized Strings")]
-    [SerializeField] private LocalizedString joinedStatusString = new LocalizedString(GameTable, "game.all_players_joined");
-    [SerializeField] private LocalizedString waitingStatusString = new LocalizedString(GameTable, "game.lobby_waiting");
-    [SerializeField] private LocalizedString readyCountString = new LocalizedString(GameTable, "game.player_ready");
-    [SerializeField] private LocalizedString youLabelString = new LocalizedString(GameTable, "game.name_you");
-    [SerializeField] private LocalizedString player1LabelString = new LocalizedString(GameTable, "game.name_p1");
-    [SerializeField] private LocalizedString player2LabelString = new LocalizedString(GameTable, "game.name_p2");
-    [SerializeField] private LocalizedString defaultPlayer1NameString = new LocalizedString(GameTable, "game.default_player_1");
-    [SerializeField] private LocalizedString defaultPlayer2NameString = new LocalizedString(GameTable, "game.default_player_2");
+    [SerializeField]
+    private LocalizedString joinedStatusString = new LocalizedString(
+        GameTable,
+        "game.all_players_joined"
+    );
+
+    [SerializeField]
+    private LocalizedString waitingStatusString = new LocalizedString(
+        GameTable,
+        "game.lobby_waiting"
+    );
+
+    [SerializeField]
+    private LocalizedString readyCountString = new LocalizedString(GameTable, "game.player_ready");
+
+    [SerializeField]
+    private LocalizedString youLabelString = new LocalizedString(GameTable, "game.name_you");
+
+    [SerializeField]
+    private LocalizedString player1LabelString = new LocalizedString(GameTable, "game.name_p1");
+
+    [SerializeField]
+    private LocalizedString player2LabelString = new LocalizedString(GameTable, "game.name_p2");
+
+    [SerializeField]
+    private LocalizedString defaultPlayer1NameString = new LocalizedString(
+        GameTable,
+        "game.default_player_1"
+    );
+
+    [SerializeField]
+    private LocalizedString defaultPlayer2NameString = new LocalizedString(
+        GameTable,
+        "game.default_player_2"
+    );
 
     // MARK: Network State
 
     private readonly NetworkVariable<bool> areBothPlayersJoined = new NetworkVariable<bool>(false);
+
     // Names hold only what a player typed. Empty means "no name yet", and every peer renders its own
     // localized default for it — a localized default must never be sent, or the other client sees it.
-    private readonly NetworkVariable<FixedString64Bytes> player1Name = new NetworkVariable<FixedString64Bytes>(string.Empty);
-    private readonly NetworkVariable<FixedString64Bytes> player2Name = new NetworkVariable<FixedString64Bytes>(string.Empty);
+    private readonly NetworkVariable<FixedString64Bytes> player1Name =
+        new NetworkVariable<FixedString64Bytes>(string.Empty);
+    private readonly NetworkVariable<FixedString64Bytes> player2Name =
+        new NetworkVariable<FixedString64Bytes>(string.Empty);
     private readonly NetworkVariable<bool> player1Ready = new NetworkVariable<bool>(false);
     private readonly NetworkVariable<bool> player2Ready = new NetworkVariable<bool>(false);
+    private string defaultPlayer1Name = string.Empty;
+    private string defaultPlayer2Name = string.Empty;
 
     // MARK: Local State
 
@@ -145,7 +211,8 @@ public class LobbyManager : NetworkBehaviour
     /// <summary>True once both players have pressed Ready; the match starts right after.</summary>
     public bool AreAllPlayersReady => player1Ready.Value && player2Ready.Value;
 
-    private bool IsLocalPlayerReady => GameManager.Instance.IsLocalPlayerOne ? player1Ready.Value : player2Ready.Value;
+    private bool IsLocalPlayerReady =>
+        GameManager.Instance.IsLocalPlayerOne ? player1Ready.Value : player2Ready.Value;
 
     // MARK: Lifecycle
 
@@ -153,7 +220,9 @@ public class LobbyManager : NetworkBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Debug.LogWarning("[LobbyManager] A duplicate instance was found; the newest one is kept.");
+            Debug.LogWarning(
+                "[LobbyManager] A duplicate instance was found; the newest one is kept."
+            );
         }
 
         Instance = this;
@@ -164,10 +233,18 @@ public class LobbyManager : NetworkBehaviour
         readyButton.onClick.AddListener(HandleReadyButtonClicked);
         settingsButton.onClick.AddListener(HandleSettingsButtonClicked);
 
-        player1LeftSelectionButton.onClick.AddListener(() => CyclePreviewMark(isPlayerOne: true, direction: -1));
-        player1RightSelectionButton.onClick.AddListener(() => CyclePreviewMark(isPlayerOne: true, direction: 1));
-        player2LeftSelectionButton.onClick.AddListener(() => CyclePreviewMark(isPlayerOne: false, direction: -1));
-        player2RightSelectionButton.onClick.AddListener(() => CyclePreviewMark(isPlayerOne: false, direction: 1));
+        player1LeftSelectionButton.onClick.AddListener(() =>
+            CyclePreviewMark(isPlayerOne: true, direction: -1)
+        );
+        player1RightSelectionButton.onClick.AddListener(() =>
+            CyclePreviewMark(isPlayerOne: true, direction: 1)
+        );
+        player2LeftSelectionButton.onClick.AddListener(() =>
+            CyclePreviewMark(isPlayerOne: false, direction: -1)
+        );
+        player2RightSelectionButton.onClick.AddListener(() =>
+            CyclePreviewMark(isPlayerOne: false, direction: 1)
+        );
     }
 
     private void Start()
@@ -236,8 +313,11 @@ public class LobbyManager : NetworkBehaviour
 
     // MARK: Localization
 
-    private void OnEnable() => LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
-    private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
+    private void OnEnable() =>
+        LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
+
+    private void OnDisable() =>
+        LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
 
     /// <summary>Redraws the lobby labels in the new language; the synced state itself is unchanged.</summary>
     private void HandleSelectedLocaleChanged(Locale locale)
@@ -310,20 +390,25 @@ public class LobbyManager : NetworkBehaviour
             return;
         }
 
-        TMP_InputField localNameInput = GameManager.Instance.IsLocalPlayerOne ? player1NameInputField : player2NameInputField;
+        TMP_InputField localNameInput = GameManager.Instance.IsLocalPlayerOne
+            ? player1NameInputField
+            : player2NameInputField;
         string localName = GetEnteredPlayerName(localNameInput.text);
 
         // Ask for the move right away; the synced ready flag confirms it a moment later.
         readyButtonAnimator.SetBool(ReadyAnimationParameter, true);
         RememberPlayerName(localName);
 
-        Mark chosenMark = GameManager.Instance.IsLocalPlayerOne ? player1PreviewMark : player2PreviewMark;
+        Mark chosenMark = GameManager.Instance.IsLocalPlayerOne
+            ? player1PreviewMark
+            : player2PreviewMark;
         RequestReadyRpc(localName, chosenMark);
     }
 
     private void HandleReadyChanged(bool previousReady, bool currentReady) => RefreshReadyState();
 
-    private void HandleJoinedChanged(bool previousJoined, bool currentJoined) => ApplyJoinedState(currentJoined);
+    private void HandleJoinedChanged(bool previousJoined, bool currentJoined) =>
+        ApplyJoinedState(currentJoined);
 
     private void HandleMarksChanged() => RefreshPlayerRows();
 
@@ -332,13 +417,16 @@ public class LobbyManager : NetworkBehaviour
     /// <summary>Switches between "waiting for the guest" and "both players are here".</summary>
     private void ApplyJoinedState(bool bothPlayersJoined)
     {
-        roomStatusText.text = bothPlayersJoined
-            ? joinedStatusString.GetLocalizedString()
-            : waitingStatusString.GetLocalizedString();
+        LocalizedText.Set(
+            roomStatusText,
+            bothPlayersJoined ? joinedStatusString : waitingStatusString
+        );
 
-        roomCodeText.gameObject.SetActive(bothPlayersJoined ? false : true);
-        playerReadyCountText.gameObject.SetActive(bothPlayersJoined ? true : false);
-        roomCodeInputField.text = bothPlayersJoined ? string.Empty : RelayRoomManager.Instance.GetJoinCode();
+        roomCodeText.gameObject.SetActive(!bothPlayersJoined);
+        playerReadyCountText.gameObject.SetActive(bothPlayersJoined);
+        roomCodeInputField.text = bothPlayersJoined
+            ? string.Empty
+            : RelayRoomManager.Instance.GetJoinCode();
         waitingForPlayerPanel.SetActive(!bothPlayersJoined);
 
         RefreshReadyState();
@@ -355,11 +443,20 @@ public class LobbyManager : NetworkBehaviour
 
         if (areBothPlayersJoined.Value)
         {
-            playerReadyCountText.text = readyCountString.GetLocalizedString(readyCount, RequiredPlayerCount);
+            LocalizedText.Set(
+                playerReadyCountText,
+                readyCountString,
+                readyCount,
+                RequiredPlayerCount
+            );
         }
 
-        player1ReadyBackground.sprite = isPlayer1Ready ? readyBackgroundSprite : defaultBackgroundSprite;
-        player2ReadyBackground.sprite = isPlayer2Ready ? readyBackgroundSprite : defaultBackgroundSprite;
+        player1ReadyBackground.sprite = isPlayer1Ready
+            ? readyBackgroundSprite
+            : defaultBackgroundSprite;
+        player2ReadyBackground.sprite = isPlayer2Ready
+            ? readyBackgroundSprite
+            : defaultBackgroundSprite;
 
         readyButtonAnimator.SetBool(ReadyAnimationParameter, IsLocalPlayerReady);
 
@@ -378,10 +475,22 @@ public class LobbyManager : NetworkBehaviour
         MenuBackground.Instance.SetBehind();
     }
 
-    /// <summary>Shows only the local player's row as editable, then refreshes names, marks and the info panel.</summary>
+    /// <summary>
+    /// Refreshes both rows: the local inputs, the names, the ready marks and the info panel.
+    /// </summary>
     private void RefreshPlayerRows()
     {
         bool localIsPlayerOne = GameManager.Instance.IsLocalPlayerOne;
+
+        ShowLocalPlayerInputs(localIsPlayerOne);
+        ShowPlayerNames(localIsPlayerOne);
+        ShowReadyMarks();
+        RefreshPlayerInfoPanel();
+    }
+
+    /// <summary>Only the local player's row stays editable.</summary>
+    private void ShowLocalPlayerInputs(bool localIsPlayerOne)
+    {
         bool localPlayerIsReady = IsLocalPlayerReady;
 
         player1NameInputField.gameObject.SetActive(localIsPlayerOne);
@@ -393,39 +502,58 @@ public class LobbyManager : NetworkBehaviour
         player2RightSelectionButton.gameObject.SetActive(!localIsPlayerOne);
 
         // Once Ready is pressed the server has the final name and mark, so the inputs are locked.
-        TMP_InputField localNameInput = localIsPlayerOne ? player1NameInputField : player2NameInputField;
+        TMP_InputField localNameInput = localIsPlayerOne
+            ? player1NameInputField
+            : player2NameInputField;
         localNameInput.interactable = !localPlayerIsReady;
 
-        Button localLeftButton = localIsPlayerOne ? player1LeftSelectionButton : player2LeftSelectionButton;
-        Button localRightButton = localIsPlayerOne ? player1RightSelectionButton : player2RightSelectionButton;
+        Button localLeftButton = localIsPlayerOne
+            ? player1LeftSelectionButton
+            : player2LeftSelectionButton;
+        Button localRightButton = localIsPlayerOne
+            ? player1RightSelectionButton
+            : player2RightSelectionButton;
         localLeftButton.interactable = !localPlayerIsReady;
         localRightButton.interactable = !localPlayerIsReady;
+    }
 
-        string player1DisplayName = ResolveDisplayName(player1Name.Value.ToString(), isPlayerOne: true);
-        string player2DisplayName = ResolveDisplayName(player2Name.Value.ToString(), isPlayerOne: false);
+    /// <summary>Labels both rows. The local row is called "You".</summary>
+    private void ShowPlayerNames(bool localIsPlayerOne)
+    {
+        string player1DisplayName = ResolveDisplayName(
+            player1Name.Value.ToString(),
+            isPlayerOne: true
+        );
+        string player2DisplayName = ResolveDisplayName(
+            player2Name.Value.ToString(),
+            isPlayerOne: false
+        );
 
-        player1NameLabel.text = localIsPlayerOne
-            ? youLabelString.GetLocalizedString(player1DisplayName)
-            : player1LabelString.GetLocalizedString(player1DisplayName);
+        LocalizedText.Set(
+            player1NameLabel,
+            localIsPlayerOne ? youLabelString : player1LabelString,
+            player1DisplayName
+        );
 
-        player2NameLabel.text = localIsPlayerOne
-            ? player2LabelString.GetLocalizedString(player2DisplayName)
-            : youLabelString.GetLocalizedString(player2DisplayName);
+        LocalizedText.Set(
+            player2NameLabel,
+            localIsPlayerOne ? player2LabelString : youLabelString,
+            player2DisplayName
+        );
+    }
 
-        if (isPlayer1Ready())
+    /// <summary>Shows the mark of every player who is ready.</summary>
+    private void ShowReadyMarks()
+    {
+        if (player1Ready.Value)
         {
             ShowMarkSprite(player1MarkImage, GameManager.Instance.GetMark(isPlayerOne: true));
         }
 
-        if (isPlayer2Ready())
+        if (player2Ready.Value)
         {
             ShowMarkSprite(player2MarkImage, GameManager.Instance.GetMark(isPlayerOne: false));
         }
-
-        RefreshPlayerInfoPanel();
-
-        bool isPlayer1Ready() => player1Ready.Value;
-        bool isPlayer2Ready() => player2Ready.Value;
     }
 
     /// <summary>Fills the in-game player panel with the local player first and the opponent second.</summary>
@@ -435,11 +563,13 @@ public class LobbyManager : NetworkBehaviour
 
         localPlayerNameText.text = ResolveDisplayName(
             localIsPlayerOne ? player1Name.Value.ToString() : player2Name.Value.ToString(),
-            isPlayerOne: localIsPlayerOne);
+            isPlayerOne: localIsPlayerOne
+        );
 
         opponentNameText.text = ResolveDisplayName(
             localIsPlayerOne ? player2Name.Value.ToString() : player1Name.Value.ToString(),
-            isPlayerOne: !localIsPlayerOne);
+            isPlayerOne: !localIsPlayerOne
+        );
 
         ShowMarkSprite(localPlayerMarkImage, GameManager.Instance.GetMark(localIsPlayerOne));
         ShowMarkSprite(opponentMarkImage, GameManager.Instance.GetMark(!localIsPlayerOne));
@@ -484,7 +614,8 @@ public class LobbyManager : NetworkBehaviour
         }
 
         Mark currentMark = isPlayerOne ? player1PreviewMark : player2PreviewMark;
-        int spriteIndex = ((int)currentMark - 1 + direction + markSprites.Length) % markSprites.Length;
+        int spriteIndex =
+            ((int)currentMark - 1 + direction + markSprites.Length) % markSprites.Length;
         Mark nextMark = (Mark)(spriteIndex + 1);
 
         if (isPlayerOne)
@@ -546,9 +677,11 @@ public class LobbyManager : NetworkBehaviour
             : trimmedName;
     }
 
-    private string GetDefaultPlayerName(bool isPlayerOne) => isPlayerOne
-        ? defaultPlayer1NameString.GetLocalizedString()
-        : defaultPlayer2NameString.GetLocalizedString();
+    private void RefreshDefaultNames()
+    {
+        LocalizedText.Get(defaultPlayer1NameString, text => defaultPlayer1Name = text);
+        LocalizedText.Get(defaultPlayer2NameString, text => defaultPlayer2Name = text);
+    }
 
     /// <summary>
     /// Turns a synced name into something to draw. The wire carries only what a player typed, so an
@@ -557,8 +690,13 @@ public class LobbyManager : NetworkBehaviour
     /// </summary>
     private string ResolveDisplayName(string syncedName, bool isPlayerOne)
     {
-        bool hasNoTypedName = string.IsNullOrEmpty(syncedName);
-        return hasNoTypedName ? GetDefaultPlayerName(isPlayerOne) : syncedName;
+        if (!string.IsNullOrEmpty(syncedName))
+        {
+            return syncedName;
+        }
+
+        RefreshDefaultNames();
+        return isPlayerOne ? defaultPlayer1Name : defaultPlayer2Name;
     }
 
     private void LoadSavedPlayerName()
@@ -612,7 +750,11 @@ public class LobbyManager : NetworkBehaviour
 
     /// <summary>Runs on the server. Stores the sender's name, mark and ready state.</summary>
     [Rpc(SendTo.Server)]
-    private void RequestReadyRpc(FixedString64Bytes requestedName, Mark requestedMark, RpcParams rpcParams = default)
+    private void RequestReadyRpc(
+        FixedString64Bytes requestedName,
+        Mark requestedMark,
+        RpcParams rpcParams = default
+    )
     {
         if (requestedMark == Mark.None)
         {

@@ -9610,6 +9610,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1502462369}
   - component: {fileID: 1502462370}
+  - component: {fileID: 1502462371}
   m_Layer: 0
   m_Name: GameBoot
   m_TagString: Untagged
@@ -9644,6 +9645,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4228d2b239c4f8948af7c3bc25b447f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameBoot
+--- !u!114 &1502462371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502462368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bac86790cf8b1a049abf14e5ac0037e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlatformSettingsManager
+  masterVolumeGroup: {fileID: 1659675219}
+  displayPage: {fileID: 1674834167}
+  displayTab: {fileID: 1926125661}
 --- !u!1 &1505288316
 GameObject:
   m_ObjectHideFlags: 0

@@ -19,32 +19,64 @@ public class HudManager : MonoBehaviour
     // MARK: References
 
     [Header("Game UI References")]
-    [SerializeField] private TextMeshProUGUI playerScoreText;
-    [SerializeField] private TextMeshProUGUI opponentScoreText;
-    [SerializeField] private Button settingsButton;
+    [SerializeField]
+    private TextMeshProUGUI playerScoreText;
+
+    [SerializeField]
+    private TextMeshProUGUI opponentScoreText;
+
+    [SerializeField]
+    private Button settingsButton;
 
     [Header("Turn Indicator References")]
-    [SerializeField] private GameObject playerInformationBackground;
-    [SerializeField] private GameObject opponentInformationBackground;
-    [SerializeField] private Sprite defaultUiBackgroundSprite;
-    [SerializeField] private Sprite crossUiBackgroundSprite;
-    [SerializeField] private Sprite circleUiBackgroundSprite;
+    [SerializeField]
+    private GameObject playerInformationBackground;
+
+    [SerializeField]
+    private GameObject opponentInformationBackground;
+
+    [SerializeField]
+    private Sprite defaultUiBackgroundSprite;
+
+    [SerializeField]
+    private Sprite crossUiBackgroundSprite;
+
+    [SerializeField]
+    private Sprite circleUiBackgroundSprite;
 
     [Header("Player Information Panel Reference")]
-    [SerializeField] private TextMeshProUGUI playerTurnIndicator;
-    [SerializeField] private TextMeshProUGUI opponentTurnIndicator;
+    [SerializeField]
+    private TextMeshProUGUI playerTurnIndicator;
+
+    [SerializeField]
+    private TextMeshProUGUI opponentTurnIndicator;
 
     // The table/key pairs are filled in here so the component works in a scene that was saved
     // before these fields existed; the Inspector still shows (and can override) the values.
     [Header("Localized Strings")]
-    [SerializeField] private LocalizedString scoreString = new LocalizedString(GameTable, "game.score");
-    [SerializeField] private LocalizedString yourTurnString = new LocalizedString(GameTable, "game.your_turn");
-    [SerializeField] private LocalizedString waitingString = new LocalizedString(GameTable, "game.waiting");
-    [SerializeField] private LocalizedString thinkingString = new LocalizedString(GameTable, "game.thinking");
-    [SerializeField] private LocalizedString youWinString = new LocalizedString(GameTable, "game.you_win");
-    [SerializeField] private LocalizedString youLoseString = new LocalizedString(GameTable, "game.you_lose");
-    [SerializeField] private LocalizedString drawString = new LocalizedString(GameTable, "game.draw");
-    [SerializeField] private LocalizedString roundOverString = new LocalizedString(GameTable, "game.round_over");
+    [SerializeField]
+    private LocalizedString scoreString = new LocalizedString(GameTable, "game.score");
+
+    [SerializeField]
+    private LocalizedString yourTurnString = new LocalizedString(GameTable, "game.your_turn");
+
+    [SerializeField]
+    private LocalizedString waitingString = new LocalizedString(GameTable, "game.waiting");
+
+    [SerializeField]
+    private LocalizedString thinkingString = new LocalizedString(GameTable, "game.thinking");
+
+    [SerializeField]
+    private LocalizedString youWinString = new LocalizedString(GameTable, "game.you_win");
+
+    [SerializeField]
+    private LocalizedString youLoseString = new LocalizedString(GameTable, "game.you_lose");
+
+    [SerializeField]
+    private LocalizedString drawString = new LocalizedString(GameTable, "game.draw");
+
+    [SerializeField]
+    private LocalizedString roundOverString = new LocalizedString(GameTable, "game.round_over");
 
     // MARK: State
 
@@ -93,8 +125,12 @@ public class HudManager : MonoBehaviour
         RefreshAllText();
     }
 
-    private void OnEnable() => LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
-    private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
+    private void OnEnable() =>
+        LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
+
+    private void OnDisable() =>
+        LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
+
     private void HandleSelectedLocaleChanged(Locale locale) => RefreshAllText();
 
     private void OnDestroy()
@@ -135,9 +171,14 @@ public class HudManager : MonoBehaviour
         RefreshTurnText();
 
         bool isLocalPlayersTurn = turnMark == gameManager.LocalMark;
-        Sprite turnSprite = turnMark == Mark.Cross ? crossUiBackgroundSprite : circleUiBackgroundSprite;
-        playerInformationBackgroundImage.sprite = isLocalPlayersTurn ? turnSprite : defaultUiBackgroundSprite;
-        opponentInformationBackgroundImage.sprite = isLocalPlayersTurn ? defaultUiBackgroundSprite : turnSprite;
+        Sprite turnSprite =
+            turnMark == Mark.Cross ? crossUiBackgroundSprite : circleUiBackgroundSprite;
+        playerInformationBackgroundImage.sprite = isLocalPlayersTurn
+            ? turnSprite
+            : defaultUiBackgroundSprite;
+        opponentInformationBackgroundImage.sprite = isLocalPlayersTurn
+            ? defaultUiBackgroundSprite
+            : turnSprite;
     }
 
     // MARK: Event Handlers
@@ -147,7 +188,8 @@ public class HudManager : MonoBehaviour
     /// <summary>Both marks are known once the players ready up, so the indicator can be filled in.</summary>
     private void HandleMarksChanged()
     {
-        bool hasBothMarks = gameManager.GetMark(true) != Mark.None && gameManager.GetMark(false) != Mark.None;
+        bool hasBothMarks =
+            gameManager.GetMark(true) != Mark.None && gameManager.GetMark(false) != Mark.None;
         if (hasBothMarks)
         {
             UpdateTurnIndicator(gameManager.CurrentTurn);
@@ -219,37 +261,34 @@ public class HudManager : MonoBehaviour
 
     private void RefreshScoreText()
     {
-        playerScoreText.text = scoreString.GetLocalizedString(localScore);
-        opponentScoreText.text = scoreString.GetLocalizedString(opponentScore);
+        LocalizedText.Set(playerScoreText, scoreString, localScore);
+        LocalizedText.Set(opponentScoreText, scoreString, opponentScore);
     }
 
     private void RefreshTurnText()
     {
         bool isLocalPlayersTurn = displayedTurnMark == gameManager.LocalMark;
 
-        playerTurnIndicator.text = isLocalPlayersTurn
-            ? yourTurnString.GetLocalizedString()
-            : waitingString.GetLocalizedString();
-
-        opponentTurnIndicator.text = isLocalPlayersTurn
-            ? waitingString.GetLocalizedString()
-            : thinkingString.GetLocalizedString();
+        LocalizedText.Set(playerTurnIndicator, isLocalPlayersTurn ? yourTurnString : waitingString);
+        LocalizedText.Set(
+            opponentTurnIndicator,
+            isLocalPlayersTurn ? waitingString : thinkingString
+        );
     }
 
     private void RefreshRoundResultText()
     {
-        string localPlayerMessage = displayedResult switch
+        LocalizedString localPlayerMessage = displayedResult switch
         {
-            RoundResult.LocalPlayerWon => youWinString.GetLocalizedString(),
-            RoundResult.LocalPlayerLost => youLoseString.GetLocalizedString(),
-            _ => drawString.GetLocalizedString(),
+            RoundResult.LocalPlayerWon => youWinString,
+            RoundResult.LocalPlayerLost => youLoseString,
+            _ => drawString,
         };
 
-        string opponentMessage = displayedResult == RoundResult.Draw
-            ? drawString.GetLocalizedString()
-            : roundOverString.GetLocalizedString();
+        LocalizedString opponentMessage =
+            displayedResult == RoundResult.Draw ? drawString : roundOverString;
 
-        playerTurnIndicator.text = localPlayerMessage;
-        opponentTurnIndicator.text = opponentMessage;
+        LocalizedText.Set(playerTurnIndicator, localPlayerMessage);
+        LocalizedText.Set(opponentTurnIndicator, opponentMessage);
     }
 }

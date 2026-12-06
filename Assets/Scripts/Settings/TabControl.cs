@@ -9,14 +9,20 @@ public class TabControl : MonoBehaviour
     // MARK: References
 
     [Header("References")]
-    [SerializeField] private Button[] tabButtons;
-    [SerializeField] private GameObject[] pages;
+    [SerializeField]
+    private Button[] tabButtons;
+
+    [SerializeField]
+    private GameObject[] pages;
 
     // MARK: Tab Sprites
 
     [Header("Tab Sprites")]
-    [SerializeField] private Sprite tabActiveSprite;
-    [SerializeField] private Sprite tabInactiveSprite;
+    [SerializeField]
+    private Sprite tabActiveSprite;
+
+    [SerializeField]
+    private Sprite tabInactiveSprite;
 
     // MARK: State
 
@@ -39,7 +45,20 @@ public class TabControl : MonoBehaviour
 
     private void Start()
     {
-        SelectTab(0);
+        SelectTab(FindFirstVisibleTab());
+    }
+
+    private int FindFirstVisibleTab()
+    {
+        for (int i = 0; i < tabButtons.Length; i++)
+        {
+            if (tabButtons[i] != null && tabButtons[i].gameObject.activeSelf)
+            {
+                return i;
+            }
+        }
+
+        return 0;
     }
 
     // MARK: Tabs

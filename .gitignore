@@ -1,3 +1,7 @@
+# DSH scratch area: generated docs, diagrams, screenshots and helper scripts.
+# None of it ships with the game, so keep it out of version control.
+/DSH/
+
 # Unity .gitignore Template
 # Source: https://github.com/github/gitignore/blob/main/Unity.gitignore
 # Last synced: 2026-07-02

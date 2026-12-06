@@ -21,14 +21,20 @@ public class GameOverPanel : NetworkBehaviour
 
     // MARK: References
 
-    [SerializeField] private Button rematchButton;
-    [SerializeField] private TextMeshProUGUI rematchButtonText;
-    [SerializeField] private Button settingsButton;
+    [SerializeField]
+    private Button rematchButton;
+
+    [SerializeField]
+    private TextMeshProUGUI rematchButtonText;
+
+    [SerializeField]
+    private Button settingsButton;
 
     // The table/key pair is filled in here so the component works in a scene that was saved
     // before this field existed; the Inspector still shows (and can override) the value.
     [Header("Localized Strings")]
-    [SerializeField] private LocalizedString rematchString = new LocalizedString(GameTable, "game.rematch");
+    [SerializeField]
+    private LocalizedString rematchString = new LocalizedString(GameTable, "game.rematch");
 
     // MARK: Network State
 
@@ -64,7 +70,9 @@ public class GameOverPanel : NetworkBehaviour
         gameManager = GameManager.Instance;
         if (gameManager == null)
         {
-            Debug.LogError("[GameOverPanel] GameManager.Instance was null; the round result panel will not appear.");
+            Debug.LogError(
+                "[GameOverPanel] GameManager.Instance was null; the round result panel will not appear."
+            );
             return;
         }
 
@@ -175,14 +183,17 @@ public class GameOverPanel : NetworkBehaviour
     private void RefreshRematchCounter()
     {
         int readyCount = (player1RematchReady.Value ? 1 : 0) + (player2RematchReady.Value ? 1 : 0);
-        rematchButtonText.text = rematchString.GetLocalizedString(readyCount, RequiredPlayerCount);
+        LocalizedText.Set(rematchButtonText, rematchString, readyCount, RequiredPlayerCount);
         rematchButtonAnimator.SetBool(ReadyAnimationParameter, IsLocalPlayerReady);
     }
 
     // MARK: Localization
 
-    private void OnEnable() => LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
-    private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
+    private void OnEnable() =>
+        LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
+
+    private void OnDisable() =>
+        LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
 
     /// <summary>Redraws the rematch counter in the new language while the panel is open.</summary>
     private void HandleSelectedLocaleChanged(Locale locale)

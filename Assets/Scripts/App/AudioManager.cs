@@ -31,19 +31,26 @@ public class AudioManager : MonoBehaviour
     // MARK: Mixer
 
     [Header("Mixer")]
-    [SerializeField] private AudioMixer audioMixer;
+    [SerializeField]
+    private AudioMixer audioMixer;
 
     // MARK: BGM
 
     [Header("Background Music")]
-    [SerializeField] private AudioSource backgroundMusicSource;
+    [SerializeField]
+    private AudioSource backgroundMusicSource;
 
     // MARK: SFX
 
     [Header("Sound Effects")]
-    [SerializeField] private AudioSource soundEffectSource;
-    [SerializeField] private AudioClip selectClip;
-    [SerializeField] private AudioClip errorClip;
+    [SerializeField]
+    private AudioSource soundEffectSource;
+
+    [SerializeField]
+    private AudioClip selectClip;
+
+    [SerializeField]
+    private AudioClip errorClip;
 
     // MARK: Lifecycle
 
@@ -59,6 +66,8 @@ public class AudioManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        SettingsDefault.SeedMissingValues();
 
         if (backgroundMusicSource != null)
         {

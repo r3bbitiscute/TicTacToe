@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -43,18 +44,26 @@ public class LoadingScreen : MonoBehaviour
     // MARK: Sprites And References
 
     [Header("Sprites")]
-    [SerializeField] private Sprite crossSprite;
-    [SerializeField] private Sprite circleSprite;
+    [SerializeField]
+    private Sprite crossSprite;
+
+    [SerializeField]
+    private Sprite circleSprite;
 
     [Header("Scene References")]
     [Tooltip("The mini board. Marks are placed inside it.")]
-    [SerializeField] private RectTransform boardRect;
+    [SerializeField]
+    private RectTransform boardRect;
 
     [Tooltip("Width of the mini board in canvas units. Must match the Board transform.")]
-    [SerializeField] private float boardSize;
+    [SerializeField]
+    private float boardSize;
 
-    [SerializeField] private TMP_Text statusText;
-    [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField]
+    private TMP_Text statusText;
+
+    [SerializeField]
+    private CanvasGroup canvasGroup;
 
     // MARK: State
 
@@ -118,7 +127,9 @@ public class LoadingScreen : MonoBehaviour
 
         if (boardRect == null || statusText == null || crossSprite == null || circleSprite == null)
         {
-            Debug.LogWarning("[LoadingScreen] Some inspector references are missing, so the overlay will look wrong.");
+            Debug.LogWarning(
+                "[LoadingScreen] Some inspector references are missing, so the overlay will look wrong."
+            );
         }
 
         SceneManager.sceneLoaded += HandleSceneLoaded;
@@ -143,7 +154,7 @@ public class LoadingScreen : MonoBehaviour
     /// Called if no scene loads within <see cref="MaxWaitSeconds"/>, so the caller can release
     /// whatever it disabled when it started the request.
     /// </param>
-    public void Show(string status, Action onTimeout = null)
+    public void Show(LocalizedString status, Action onTimeout = null)
     {
         // The camera belongs to the current scene, so it has to be picked up again.
         AssignSceneCamera();
@@ -161,7 +172,7 @@ public class LoadingScreen : MonoBehaviour
 
         if (statusText != null)
         {
-            statusText.text = status;
+            LocalizedText.Set(statusText, status);
         }
 
         // Block clicks on the menu behind the overlay.
@@ -273,7 +284,9 @@ public class LoadingScreen : MonoBehaviour
         // Play a different game each time, so it does not look like a frozen picture.
         while (true)
         {
-            yield return PlayScriptedGame(ScriptedGames[UnityEngine.Random.Range(0, ScriptedGames.Length)]);
+            yield return PlayScriptedGame(
+                ScriptedGames[UnityEngine.Random.Range(0, ScriptedGames.Length)]
+            );
         }
     }
 
@@ -305,9 +318,10 @@ public class LoadingScreen : MonoBehaviour
             elapsed += Time.unscaledDeltaTime;
             float progress = Mathf.Clamp01(elapsed / MarkPopDuration);
 
-            float scale = progress < 0.7f
-                ? Mathf.Lerp(0f, 1.15f, progress / 0.7f)
-                : Mathf.Lerp(1.15f, 1f, (progress - 0.7f) / 0.3f);
+            float scale =
+                progress < 0.7f
+                    ? Mathf.Lerp(0f, 1.15f, progress / 0.7f)
+                    : Mathf.Lerp(1.15f, 1f, (progress - 0.7f) / 0.3f);
 
             markRect.localScale = Vector3.one * scale;
 

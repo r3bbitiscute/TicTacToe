@@ -2,6 +2,8 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 /// <summary>
@@ -15,41 +17,76 @@ public class MainMenuController : MonoBehaviour
     private const string ButtonPressAnimation = "ButtonAnimation";
     private const string SubmitButtonAnimation = "SubmitButtonAnimation";
     private const string MainMenuTable = "MainMenu";
+    private const string SinglePlayerSceneName = "SingleplayerGameScene";
 
     // MARK: Main Menu Buttons
 
     [Header("Main Menu Buttons")]
-    [SerializeField] private Button playButton;
-    [SerializeField] private Button settingsButton;
-    [SerializeField] private Button creditButton;
+    [SerializeField]
+    private Button playButton;
+
+    [SerializeField]
+    private Button settingsButton;
+
+    [SerializeField]
+    private Button creditButton;
 
     // MARK: Loading Messages
 
     // The table/key pairs are filled in here so the component works in a scene that was saved
     // before these fields existed; the Inspector still shows (and can override) the values.
     [Header("Loading Messages")]
-    [SerializeField] private LocalizedString creatingRoomString = new LocalizedString(MainMenuTable, "mainMenu.creating_room");
-    [SerializeField] private LocalizedString joiningRoomString = new LocalizedString(MainMenuTable, "mainMenu.joining_room");
+    [SerializeField]
+    private LocalizedString creatingRoomString = new LocalizedString(
+        MainMenuTable,
+        "mainMenu.creating_room"
+    );
+
+    [SerializeField]
+    private LocalizedString joiningRoomString = new LocalizedString(
+        MainMenuTable,
+        "mainMenu.joining_room"
+    );
+
+    // MARK: Single Player
+
+    [Header("Single Player")]
+    [SerializeField]
+    [FormerlySerializedAs("PVEButton")]
+    private Button singlePlayerButton;
 
     // MARK: Create Room
 
     [Header("Create Room")]
-    [SerializeField] private Button createRoomButton;
+    [SerializeField]
+    private Button createRoomButton;
 
     // MARK: Join Room
 
     [Header("Join Room")]
-    [SerializeField] private Button joinRoomButton;
-    [SerializeField] private Button backButton;
-    [SerializeField] private Button joinRoomSubmitButton;
-    [SerializeField] private TMP_InputField roomCodeInputField;
+    [SerializeField]
+    private Button joinRoomButton;
+
+    [SerializeField]
+    private Button backButton;
+
+    [SerializeField]
+    private Button joinRoomSubmitButton;
+
+    [SerializeField]
+    private TMP_InputField roomCodeInputField;
 
     // MARK: Canvases
 
     [Header("Canvases")]
-    [SerializeField] private GameObject mainMenuCanvas;
-    [SerializeField] private GameObject selectGameModeCanvas;
-    [SerializeField] private GameObject joinRoomCanvas;
+    [SerializeField]
+    private GameObject mainMenuCanvas;
+
+    [SerializeField]
+    private GameObject selectGameModeCanvas;
+
+    [SerializeField]
+    private GameObject joinRoomCanvas;
 
     // MARK: Animators
 
@@ -58,6 +95,7 @@ public class MainMenuController : MonoBehaviour
     private Animator creditButtonAnimator;
     private Animator joinRoomButtonAnimator;
     private Animator backButtonAnimator;
+    private Animator singlePlayerButtonAnimator;
     private Animator createRoomButtonAnimator;
     private Animator joinRoomSubmitButtonAnimator;
 
@@ -75,6 +113,7 @@ public class MainMenuController : MonoBehaviour
         creditButtonAnimator = creditButton.GetComponent<Animator>();
         joinRoomButtonAnimator = joinRoomButton.GetComponent<Animator>();
         backButtonAnimator = backButton.GetComponent<Animator>();
+        singlePlayerButtonAnimator = singlePlayerButton.GetComponent<Animator>();
         createRoomButtonAnimator = createRoomButton.GetComponent<Animator>();
         joinRoomSubmitButtonAnimator = joinRoomSubmitButton.GetComponent<Animator>();
 
@@ -85,6 +124,7 @@ public class MainMenuController : MonoBehaviour
         createRoomButton.onClick.AddListener(HandleCreateRoomButtonClicked);
         joinRoomSubmitButton.onClick.AddListener(HandleJoinRoomSubmitButtonClicked);
         creditButton.onClick.AddListener(HandleCreditButtonClicked);
+        singlePlayerButton.onClick.AddListener(HandleSinglePlayerButtonClicked);
 
         // Pressing Enter in the code field joins, which is faster than moving to the button.
         roomCodeInputField.onSubmit.AddListener(HandleRoomCodeSubmitted);
@@ -103,7 +143,7 @@ public class MainMenuController : MonoBehaviour
         PlayButtonAnimation(createRoomButtonAnimator);
 
         createRoomButton.interactable = false;
-        LoadingScreen.Instance.Show(creatingRoomString.GetLocalizedString(), HandleSessionRequestTimedOut);
+        LoadingScreen.Instance.Show(creatingRoomString, HandleSessionRequestTimedOut);
 
         try
         {
@@ -138,10 +178,14 @@ public class MainMenuController : MonoBehaviour
 
         isStartingSession = true;
         roomCodeInputField.text = roomCode;
-        PlayButtonAnimation(joinRoomSubmitButtonAnimator, playSoundEffect: false, SubmitButtonAnimation);
+        PlayButtonAnimation(
+            joinRoomSubmitButtonAnimator,
+            playSoundEffect: false,
+            SubmitButtonAnimation
+        );
 
         joinRoomSubmitButton.interactable = false;
-        LoadingScreen.Instance.Show(joiningRoomString.GetLocalizedString(), HandleSessionRequestTimedOut);
+        LoadingScreen.Instance.Show(joiningRoomString, HandleSessionRequestTimedOut);
 
         try
         {
@@ -158,7 +202,8 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
-    private void HandleRoomCodeSubmitted(string submittedCode) => HandleJoinRoomSubmitButtonClicked();
+    private void HandleRoomCodeSubmitted(string submittedCode) =>
+        HandleJoinRoomSubmitButtonClicked();
 
     /// <summary>
     /// Runs when Relay never answers. Without it the menu would stay locked behind a disabled button,
@@ -166,12 +211,45 @@ public class MainMenuController : MonoBehaviour
     /// </summary>
     private void HandleSessionRequestTimedOut()
     {
-        Debug.LogWarning("[MainMenuController] The session request timed out; the menu is usable again.");
+        Debug.LogWarning(
+            "[MainMenuController] The session request timed out; the menu is usable again."
+        );
         AudioManager.Instance.PlayErrorSoundEffect();
 
         createRoomButton.interactable = true;
         joinRoomSubmitButton.interactable = true;
         isStartingSession = false;
+    }
+
+    // MARK: Single Player Handler
+
+    private void HandleSinglePlayerButtonClicked()
+    {
+        if (isStartingSession)
+        {
+            return;
+        }
+
+        isStartingSession = true;
+        PlayButtonAnimation(singlePlayerButtonAnimator);
+
+        singlePlayerButton.interactable = false;
+        LoadingScreen.Instance.Show(creatingRoomString, HandleSessionRequestTimedOut);
+
+        try
+        {
+            SceneManager.LoadScene(SinglePlayerSceneName);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError(
+                $"[MainMenuController] Failed to start the single player game: {exception}"
+            );
+            LoadingScreen.Instance.Hide();
+            AudioManager.Instance.PlayErrorSoundEffect();
+            singlePlayerButton.interactable = true;
+            isStartingSession = false;
+        }
     }
 
     // MARK: Navigation Handlers
@@ -211,7 +289,11 @@ public class MainMenuController : MonoBehaviour
     // MARK: Helpers
 
     /// <summary>Plays the button's press animation and, unless asked not to, the UI select sound.</summary>
-    private static void PlayButtonAnimation(Animator animator, bool playSoundEffect = true, string animationStateName = ButtonPressAnimation)
+    private static void PlayButtonAnimation(
+        Animator animator,
+        bool playSoundEffect = true,
+        string animationStateName = ButtonPressAnimation
+    )
     {
         if (animator != null)
         {

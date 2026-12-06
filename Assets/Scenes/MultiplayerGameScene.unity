@@ -6686,6 +6686,7 @@ GameObject:
   - component: {fileID: 1421549051}
   - component: {fileID: 1421549050}
   - component: {fileID: 1421549049}
+  - component: {fileID: 1421549052}
   m_Layer: 5
   m_Name: PlayerName
   m_TagString: Untagged
@@ -6852,6 +6853,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1421549047}
   m_CullTransparentMesh: 1
+--- !u!114 &1421549052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1421549047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc33a39070010f94fb1c2dd721c1286d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WebGLInput::WebGLSupport.WebGLInput
+  showHtmlElement: 0
 --- !u!1 &1425672665
 GameObject:
   m_ObjectHideFlags: 0
@@ -9741,6 +9755,7 @@ GameObject:
   - component: {fileID: 2023470800}
   - component: {fileID: 2023470799}
   - component: {fileID: 2023470798}
+  - component: {fileID: 2023470801}
   m_Layer: 5
   m_Name: PlayerName
   m_TagString: Untagged
@@ -9907,6 +9922,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2023470796}
   m_CullTransparentMesh: 1
+--- !u!114 &2023470801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023470796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc33a39070010f94fb1c2dd721c1286d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WebGLInput::WebGLSupport.WebGLInput
+  showHtmlElement: 0
 --- !u!1001 &2045882600
 PrefabInstance:
   m_ObjectHideFlags: 0

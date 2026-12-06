@@ -24,10 +24,16 @@ public enum SessionEndReason
 /// </summary>
 public static class SessionEndInfo
 {
+    // MARK: State
+
     /// <summary>The reason written by the last ending scene, until it is taken.</summary>
     public static SessionEndReason Reason { get; private set; }
 
+    // MARK: Writing
+
     public static void Set(SessionEndReason reason) => Reason = reason;
+
+    // MARK: Reading
 
     /// <summary>Returns the pending reason and resets the mailbox, so it is shown exactly once.</summary>
     public static SessionEndReason TakeReason()

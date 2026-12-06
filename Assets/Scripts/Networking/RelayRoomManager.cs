@@ -19,7 +19,7 @@ public class RelayRoomManager : MonoBehaviour
 
     public const int MaxPlayers = 2;
 
-    private const string GameSceneName = "GameScene";
+    private const string GameSceneName = "MultiplayerGameScene";
     private const string MainMenuSceneName = "MainMenu";
 
     /// <summary>Netcode sends this sentence to every client when the host shuts down normally.</summary>
@@ -61,7 +61,9 @@ public class RelayRoomManager : MonoBehaviour
         }
         else
         {
-            Debug.LogError("[RelayRoomManager] No NetworkManager was found; multiplayer will not work.");
+            Debug.LogError(
+                "[RelayRoomManager] No NetworkManager was found; multiplayer will not work."
+            );
         }
     }
 
@@ -87,11 +89,14 @@ public class RelayRoomManager : MonoBehaviour
             return;
         }
 
-        string disconnectReason = NetworkManager.Singleton != null
-            ? NetworkManager.Singleton.DisconnectReason
-            : string.Empty;
+        string disconnectReason =
+            NetworkManager.Singleton != null
+                ? NetworkManager.Singleton.DisconnectReason
+                : string.Empty;
 
-        Debug.LogWarning($"[RelayRoomManager] The client was disconnected. Reason: {disconnectReason}");
+        Debug.LogWarning(
+            $"[RelayRoomManager] The client was disconnected. Reason: {disconnectReason}"
+        );
 
         SessionEndInfo.Set(GetSessionEndReason(disconnectReason));
         ReturnToMainMenu();
@@ -99,7 +104,8 @@ public class RelayRoomManager : MonoBehaviour
 
     private static SessionEndReason GetSessionEndReason(string disconnectReason)
     {
-        bool hostShutDownCleanly = !string.IsNullOrEmpty(disconnectReason)
+        bool hostShutDownCleanly =
+            !string.IsNullOrEmpty(disconnectReason)
             && disconnectReason.Contains(HostShutdownReason, StringComparison.OrdinalIgnoreCase);
 
         return hostShutDownCleanly ? SessionEndReason.HostLeft : SessionEndReason.ConnectionLost;
@@ -125,12 +131,14 @@ public class RelayRoomManager : MonoBehaviour
         Allocation allocation = await RelayService.Instance.CreateAllocationAsync(maxPlayers);
         roomCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
 
-        relayTransport.SetHostRelayData(
-            allocation.RelayServer.IpV4,
-            (ushort)allocation.RelayServer.Port,
+        RelayRoute.Apply(
+            relayTransport,
+            allocation.ServerEndpoints,
             allocation.AllocationIdBytes,
-            allocation.Key,
-            allocation.ConnectionData);
+            allocation.ConnectionData,
+            allocation.ConnectionData,
+            allocation.Key
+        );
 
         networkManager.StartHost();
         networkManager.SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
@@ -154,22 +162,26 @@ public class RelayRoomManager : MonoBehaviour
 
         await EnsureServicesReadyAsync();
 
-        JoinAllocation joinAllocation = await RelayService.Instance.JoinAllocationAsync(normalizedCode);
+        JoinAllocation joinAllocation = await RelayService.Instance.JoinAllocationAsync(
+            normalizedCode
+        );
 
-        relayTransport.SetClientRelayData(
-            joinAllocation.RelayServer.IpV4,
-            (ushort)joinAllocation.RelayServer.Port,
+        RelayRoute.Apply(
+            relayTransport,
+            joinAllocation.ServerEndpoints,
             joinAllocation.AllocationIdBytes,
-            joinAllocation.Key,
             joinAllocation.ConnectionData,
-            joinAllocation.HostConnectionData);
+            joinAllocation.HostConnectionData,
+            joinAllocation.Key
+        );
 
         roomCode = normalizedCode;
         networkManager.StartClient();
     }
 
     /// <summary>Trims a typed join code and upper-cases it, because Relay codes are case-insensitive.</summary>
-    public static string NormalizeJoinCode(string code) => code == null ? string.Empty : code.Trim().ToUpperInvariant();
+    public static string NormalizeJoinCode(string code) =>
+        code == null ? string.Empty : code.Trim().ToUpperInvariant();
 
     // MARK: Navigation
 
@@ -212,7 +224,9 @@ public class RelayRoomManager : MonoBehaviour
     {
         return NetworkManager.Singleton != null
             ? NetworkManager.Singleton
-            : throw new InvalidOperationException("[RelayRoomManager] No NetworkManager was found in the scene.");
+            : throw new InvalidOperationException(
+                "[RelayRoomManager] No NetworkManager was found in the scene."
+            );
     }
 
     private static UnityTransport RequireTransport()
@@ -222,6 +236,8 @@ public class RelayRoomManager : MonoBehaviour
 
         return relayTransport != null
             ? relayTransport
-            : throw new InvalidOperationException("[RelayRoomManager] The NetworkManager needs a UnityTransport component to use Relay.");
+            : throw new InvalidOperationException(
+                "[RelayRoomManager] The NetworkManager needs a UnityTransport component to use Relay."
+            );
     }
 }

@@ -567,6 +567,25 @@ MonoBehaviour:
   playButton: {fileID: 372392999}
   settingsButton: {fileID: 1663981067}
   creditButton: {fileID: 1128644240}
+  creatingRoomString:
+    m_TableReference:
+      m_TableCollectionName: MainMenu
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: mainMenu.creating_room
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  joiningRoomString:
+    m_TableReference:
+      m_TableCollectionName: MainMenu
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: mainMenu.joining_room
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  PVEButton: {fileID: 1752612715}
   createRoomButton: {fileID: 701328379}
   joinRoomButton: {fileID: 1323065145}
   backButton: {fileID: 2030225806}
@@ -575,6 +594,9 @@ MonoBehaviour:
   mainMenuCanvas: {fileID: 545554574}
   selectGameModeCanvas: {fileID: 1994469866}
   joinRoomCanvas: {fileID: 1973459690}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &472891253
 GameObject:
   m_ObjectHideFlags: 0
@@ -3930,6 +3952,45 @@ MonoBehaviour:
   errorSign: {fileID: 472891253}
   errorSignStartPosition: {x: 175, y: 75}
   errorSignTargetPosition: {x: 175, y: -75}
+  hostLeftString:
+    m_TableReference:
+      m_TableCollectionName: Game
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: game.host_left
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  opponentLeftString:
+    m_TableReference:
+      m_TableCollectionName: Game
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: game.opponent_left
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  connectionLostString:
+    m_TableReference:
+      m_TableCollectionName: Game
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: game.connection_lost
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  youLeftString:
+    m_TableReference:
+      m_TableCollectionName: Game
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: game.you_left
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1794794929
 GameObject:
   m_ObjectHideFlags: 0

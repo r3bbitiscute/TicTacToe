@@ -30,16 +30,33 @@ public class DisplayManager : MonoBehaviour
     // MARK: References
 
     [Header("Dropdowns")]
-    [SerializeField] private TMP_Dropdown resolutionDropdown;
-    [SerializeField] private TMP_Dropdown displayDropdown;
+    [SerializeField]
+    private TMP_Dropdown resolutionDropdown;
+
+    [SerializeField]
+    private TMP_Dropdown displayDropdown;
 
     // The table/key pairs are filled in here so the component works in a scene that was saved
     // before these fields existed; the Inspector still shows (and can override) the values.
     // The enum order above must stay in step with this list.
     [Header("Localized Strings")]
-    [SerializeField] private LocalizedString fullScreenString = new LocalizedString(SettingsTable, "settings.fullscreen");
-    [SerializeField] private LocalizedString borderlessString = new LocalizedString(SettingsTable, "settings.borderless");
-    [SerializeField] private LocalizedString windowedString = new LocalizedString(SettingsTable, "settings.windowed");
+    [SerializeField]
+    private LocalizedString fullScreenString = new LocalizedString(
+        SettingsTable,
+        "settings.fullscreen"
+    );
+
+    [SerializeField]
+    private LocalizedString borderlessString = new LocalizedString(
+        SettingsTable,
+        "settings.borderless"
+    );
+
+    [SerializeField]
+    private LocalizedString windowedString = new LocalizedString(
+        SettingsTable,
+        "settings.windowed"
+    );
 
     // MARK: State
 
@@ -64,6 +81,11 @@ public class DisplayManager : MonoBehaviour
 
     private void Start()
     {
+        if (!PlatformSupport.CanChangeDisplaySettings)
+        {
+            return;
+        }
+
         BuildDisplayDropdown();
         BuildResolutionDropdown();
 
@@ -92,7 +114,11 @@ public class DisplayManager : MonoBehaviour
         Resolution desktopResolution = Screen.currentResolution;
 
         Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
-        Screen.SetResolution(desktopResolution.width, desktopResolution.height, Screen.fullScreenMode);
+        Screen.SetResolution(
+            desktopResolution.width,
+            desktopResolution.height,
+            Screen.fullScreenMode
+        );
 
         PlayerPrefs.SetInt(DisplayModeKey, (int)DisplayMode.FullScreen);
         PlayerPrefs.SetInt(ResolutionWidthKey, desktopResolution.width);
@@ -117,26 +143,41 @@ public class DisplayManager : MonoBehaviour
     // MARK: Dropdown Setup
 
     /// <summary>
-    /// Rebuilds the display-mode options from the string table. The labels are set here instead of
-    /// being stored on the dropdown, because a dropdown's m_Options is plain text that no
-    /// LocalizeStringEvent can reach.
+    /// Rebuilds the dropdown. Each label arrives on its own callback, so the options are collected
+    /// in <param name="labels"/> and applied once the last one is in.
     /// </summary>
     private void BuildDisplayDropdown()
     {
-        displayDropdown.ClearOptions();
-        displayDropdown.AddOptions(new List<string>
-        {
-            fullScreenString.GetLocalizedString(),
-            borderlessString.GetLocalizedString(),
-            windowedString.GetLocalizedString(),
-        });
+        var labels = new string[3];
+        int pending = labels.Length;
 
-        displayDropdown.SetValueWithoutNotify(PlayerPrefs.GetInt(DisplayModeKey, (int)DisplayMode.FullScreen));
-        displayDropdown.RefreshShownValue();
+        void Apply(int index, string text)
+        {
+            labels[index] = text;
+
+            if (--pending > 0)
+            {
+                return;
+            }
+
+            displayDropdown.ClearOptions();
+            displayDropdown.AddOptions(new List<string>(labels));
+            displayDropdown.SetValueWithoutNotify(
+                PlayerPrefs.GetInt(DisplayModeKey, (int)DisplayMode.FullScreen)
+            );
+            displayDropdown.RefreshShownValue();
+        }
+
+        LocalizedText.Get(fullScreenString, text => Apply(0, text));
+        LocalizedText.Get(borderlessString, text => Apply(1, text));
+        LocalizedText.Get(windowedString, text => Apply(2, text));
     }
 
-    private void OnEnable() => LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
-    private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
+    private void OnEnable() =>
+        LocalizationSettings.SelectedLocaleChanged += HandleSelectedLocaleChanged;
+
+    private void OnDisable() =>
+        LocalizationSettings.SelectedLocaleChanged -= HandleSelectedLocaleChanged;
 
     /// <summary>Rebuilds the labels in the new language and keeps the selected entry.</summary>
     private void HandleSelectedLocaleChanged(Locale locale)
@@ -170,7 +211,9 @@ public class DisplayManager : MonoBehaviour
     /// </summary>
     private void RefreshDropdownSelections(int width, int height)
     {
-        displayDropdown.SetValueWithoutNotify(PlayerPrefs.GetInt(DisplayModeKey, (int)DisplayMode.FullScreen));
+        displayDropdown.SetValueWithoutNotify(
+            PlayerPrefs.GetInt(DisplayModeKey, (int)DisplayMode.FullScreen)
+        );
         displayDropdown.RefreshShownValue();
 
         for (int i = 0; i < availableResolutions.Length; i++)
@@ -189,6 +232,11 @@ public class DisplayManager : MonoBehaviour
     /// <summary>Changes the fullscreen mode. Bound to the display dropdown's onValueChanged.</summary>
     public void OnDisplayDropdownValueChange(int index)
     {
+        if (!PlatformSupport.CanChangeDisplaySettings)
+        {
+            return;
+        }
+
         ApplyDisplayMode((DisplayMode)index);
     }
 

@@ -10,23 +10,37 @@ public class AudioSliderVisual : MonoBehaviour
     // MARK: Sliders
 
     [Header("Sliders")]
-    [SerializeField] private Slider masterVolumeSlider;
-    [SerializeField] private Slider backgroundMusicSlider;
-    [SerializeField] private Slider soundEffectSlider;
+    [SerializeField]
+    private Slider masterVolumeSlider;
+
+    [SerializeField]
+    private Slider backgroundMusicSlider;
+
+    [SerializeField]
+    private Slider soundEffectSlider;
 
     // MARK: Fill Sprites
 
     [Header("Slider Fill Sprites")]
-    [SerializeField] private GameObject[] masterVolumeFillSprites;
-    [SerializeField] private GameObject[] backgroundMusicFillSprites;
-    [SerializeField] private GameObject[] soundEffectFillSprites;
+    [SerializeField]
+    private GameObject[] masterVolumeFillSprites;
+
+    [SerializeField]
+    private GameObject[] backgroundMusicFillSprites;
+
+    [SerializeField]
+    private GameObject[] soundEffectFillSprites;
 
     // MARK: Lifecycle
 
     private void Start()
     {
         InitializeSlider(masterVolumeSlider, masterVolumeFillSprites, AudioManager.MasterVolumeKey);
-        InitializeSlider(backgroundMusicSlider, backgroundMusicFillSprites, AudioManager.BackgroundMusicKey);
+        InitializeSlider(
+            backgroundMusicSlider,
+            backgroundMusicFillSprites,
+            AudioManager.BackgroundMusicKey
+        );
         InitializeSlider(soundEffectSlider, soundEffectFillSprites, AudioManager.SoundEffectKey);
     }
 
@@ -41,17 +55,26 @@ public class AudioSliderVisual : MonoBehaviour
             return;
         }
 
-        float sliderValue = PlayerPrefs.GetFloat(volumePrefKey, 1f);
+        float sliderValue = PlayerPrefs.GetFloat(
+            volumePrefKey,
+            SettingsDefault.GetVolume(volumePrefKey)
+        );
 
         slider.SetValueWithoutNotify(sliderValue);
         RefreshFillSprites(sliderValue, fillSprites);
 
-        slider.onValueChanged.AddListener(value => HandleVolumeChanged(value, fillSprites, volumePrefKey));
+        slider.onValueChanged.AddListener(value =>
+            HandleVolumeChanged(value, fillSprites, volumePrefKey)
+        );
     }
 
     // MARK: Volume
 
-    private void HandleVolumeChanged(float sliderValue, GameObject[] fillSprites, string volumePrefKey)
+    private void HandleVolumeChanged(
+        float sliderValue,
+        GameObject[] fillSprites,
+        string volumePrefKey
+    )
     {
         RefreshFillSprites(sliderValue, fillSprites);
         AudioManager.Instance.SetVolume(volumePrefKey, sliderValue);

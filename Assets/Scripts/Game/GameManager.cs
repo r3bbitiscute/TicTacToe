@@ -171,7 +171,7 @@ public class GameManager : NetworkBehaviour
 
     // MARK: Moves
 
-    public bool IsCellEmpty(int x, int y) => board.IsEmpty(x, y);
+    public bool IsCellEmpty(int column, int row) => board.IsEmpty(column, row);
 
     /// <summary>
     /// Runs on the server. Checks the move, places the mark, passes the turn and checks for a
@@ -180,7 +180,7 @@ public class GameManager : NetworkBehaviour
     /// <param name="x">Horizontal board index (0-2).</param>
     /// <param name="y">Vertical board index (0-2).</param>
     [Rpc(SendTo.Server)]
-    public void RequestPlaceMarkRpc(int x, int y, RpcParams rpcParams = default)
+    public void RequestPlaceMarkRpc(int column, int row, RpcParams rpcParams = default)
     {
         if (!IsMatchRunning())
         {
@@ -190,15 +190,15 @@ public class GameManager : NetworkBehaviour
         Mark senderMark = GetMarkFor(rpcParams.Receive.SenderClientId);
 
         // Ignore clicks from the wrong side, or on a cell that is already taken.
-        if (senderMark == Mark.None || senderMark != currentTurn.Value || !board.IsEmpty(x, y))
+        if (senderMark == Mark.None || senderMark != currentTurn.Value || !board.IsEmpty(column, row))
         {
             return;
         }
 
-        board.Place(x, y, senderMark);
+        board.Place(column, row, senderMark);
         MarkPlaced?.Invoke(new MarkPlacedEventArgs
         {
-            Cell = new Vector2Int(x, y),
+            Cell = new Vector2Int(column, row),
             PlacedMark = senderMark,
         });
 
